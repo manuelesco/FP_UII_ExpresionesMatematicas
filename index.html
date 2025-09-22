@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jerarquía de Operadores en C</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header id="cover-page" class="cover-full">
+        <div class="cover-content">
+            <div class="cover-header-logos">
+                <img src="img/logo_ipn.png" alt="Logo IPN" class="logo-ipn">
+                <div class="cover-header-text">
+                    <h1>INSTITUTO POLITÉCNICO NACIONAL</h1>
+                    <h2>ESCUELA SUPERIOR DE INGENIERÍA MECÁNICA Y ELÉCTRICA</h2>
+                    <h3>FUNDAMENTOS DE PROGRAMACIÓN</h3>
+                    <h4>PROF. MANUEL ALEJANDRO LÓPEZ ZEPEDA</h4>
+                    <h5>EXPRESIONES MATEMÁTICAS</h5>
+		            <button id="start-btn">INICIAR EJERCICIO</button>
+                </div>
+                <img src="img/logo_esime.png" alt="Logo ESIME" class="logo-esime">
+            </div>
+          
+        </div>
+    </header>
+
+    <main id="app-container" class="hidden">
+        
+        <div id="hud">
+            <div class="hud-item">
+                <p class="hud-prefix">Puntuación</p>
+                <h2 id="score" class="hud-main-text">0</h2>
+            </div>
+            <img src="img/logo_c.png" alt="Logo Lenguaje C" id="hud-logo-c">
+            <div class="hud-item">
+                <p class="hud-prefix">Tiempo Transcurrido</p>
+                <h2 id="timer" class="hud-main-text">0</h2>
+            </div>
+        </div>
+        
+        <div id="progress-bar-container">
+            <div id="progress-bar"></div>
+        </div>
+
+        <div id="question-area">
+            <h3 id="question-counter"></h3>
+            <p id="question-text"></p>
+            <div id="options-container">
+                </div>
+        </div>
+        
+        <div id="feedback" class="feedback-hidden"></div>
+
+    </main>
+    
+    <div id="summary-container" class="hidden">
+        <h2>Intento Finalizado</h2>
+        <p>Tu puntuación final es: <span id="final-score"></span></p>
+        <h3>Resumen de Errores:</h3>
+        <ul id="error-summary-list">
+            </ul>
+        <button id="restart-btn">Intentar de Nuevo</button>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

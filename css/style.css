@@ -1,0 +1,316 @@
+/* --- Variables de Color y Estilos Generales --- */
+:root {
+    --color-ipn-guinda: #660033;
+    --color-ipn-rojo: #9E003A;
+    --color-ipn-blanco: #FFFFFF;
+    --color-esime-verde: #008000;
+    --color-c-azul-oscuro: #004482;
+    --color-c-azul-claro: #3979B6;
+    --color-c-azul-borde: #A8B9CC; /* Nuevo tono de azul del logo de C */
+    --color-fondo-app: #F0F4F8;
+    --color-texto-principal: #2c3e50;
+    --color-correcto: #2ecc71;
+    --color-incorrecto: #e74c3c;
+    --sombra: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    background-color: var(--color-fondo-app);
+    color: var(--color-texto-principal);
+    text-align: center;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* --- Estilos de la Portada --- */
+#cover-page {
+    background-color: var(--color-ipn-blanco);
+    color: var(--color-ipn-rojo);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: height 0.8s ease-in-out;
+    border-bottom: 5px solid var(--color-ipn-rojo);
+}
+
+.cover-full {
+    height: 100vh;
+}
+
+.cover-shrunk {
+    height: 25vh;
+    border-bottom: none;
+}
+
+.cover-content {
+    max-width: 1000px;
+    padding: 20px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.cover-header-logos {
+    display: flex;
+    /* Cambio clave para el centrado: space-between empuja los logos a los bordes */
+    justify-content: space-between; 
+    align-items: center;
+    width: 100%;
+    margin-bottom: 30px;
+}
+
+.logo-ipn {
+    max-width: 120px;
+    height: auto;
+}
+
+.logo-esime {
+    max-width: 150px;
+    height: auto;
+}
+
+.cover-header-text {
+    flex-grow: 1;
+    text-align: center;
+    padding: 0 20px;
+}
+
+#cover-page h1, #cover-page h2, #cover-page h3, #cover-page h4, #cover-page h5 {
+    margin: 5px 0;
+    font-weight: 700;
+    color: var(--color-ipn-guinda);
+}
+
+#cover-page h1 { font-size: 1.8rem; }
+#cover-page h2 { font-size: 1.5rem; }
+#cover-page h3 { font-size: 1.3rem; }
+#cover-page h4 { font-size: 1.1rem; }
+#cover-page h5 { font-size: 1.6rem; margin-top: 20px; color: var(--color-esime-verde); }
+
+
+#start-btn, #restart-btn {
+    background-color: var(--color-ipn-rojo);
+    color: var(--color-ipn-blanco);
+    border: 2px solid var(--color-ipn-rojo);
+    padding: 15px 30px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    border-radius: 50px;
+    margin-top: 30px;
+    transition: all 0.3s ease;
+}
+
+#start-btn:hover, #restart-btn:hover {
+    background-color: var(--color-ipn-blanco);
+    color: var(--color-ipn-rojo);
+    border-color: var(--color-ipn-rojo);
+}
+
+/* --- Estilos de la Aplicación Principal --- */
+#app-container {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 20px;
+    background-color: var(--color-ipn-blanco);
+    border-radius: 10px;
+    box-shadow: var(--sombra);
+    position: relative;
+    /* Nuevo borde con el color del logo de C */
+    border: 4px solid var(--color-c-azul-borde);
+}
+
+/* --- HUD (Heads-Up Display) --- */
+#hud {
+    display: flex;
+    justify-content: space-between; /* space-between para distribuir los 3 elementos */
+    align-items: center; /* Centra verticalmente los elementos, incluyendo el logo */
+    margin-bottom: 20px;
+}
+
+.hud-item {
+    width: 35%; /* Ancho para los items de texto */
+}
+
+#hud-logo-c {
+    max-width: 60px; /* Tamaño del logo de C */
+    height: auto;
+}
+
+.hud-prefix {
+    font-size: 0.9rem;
+    color: #7f8c8d;
+    margin: 0;
+}
+
+.hud-main-text {
+    font-size: 2rem;
+    font-weight: 700;
+    margin: 5px 0 0 0;
+    color: var(--color-c-azul-oscuro);
+}
+
+/* --- Barra de Progreso --- */
+#progress-bar-container {
+    width: 100%;
+    height: 10px;
+    background-color: #ecf0f1;
+    border-radius: 5px;
+    margin-bottom: 30px;
+    overflow: hidden;
+}
+
+#progress-bar {
+    width: 0%;
+    height: 100%;
+    background-color: var(--color-c-azul-claro);
+    transition: width 0.3s ease;
+}
+
+/* --- Área de Preguntas y Opciones --- */
+#question-area {
+    margin-bottom: 20px;
+}
+
+#question-counter {
+    color: var(--color-c-azul-claro);
+    font-size: 1.2rem;
+}
+
+#question-text {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 1.8rem;
+    font-weight: 700;
+    background-color: #2c3e50;
+    color: white;
+    padding: 20px;
+    border-radius: 8px;
+    margin: 20px 0;
+}
+
+#options-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.option-btn {
+    background-color: var(--color-ipn-blanco);
+    border: 2px solid var(--color-c-azul-claro);
+    color: var(--color-c-azul-oscuro);
+    padding: 15px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: all 0.2s ease;
+}
+
+.option-btn:hover:not([disabled]) {
+    background-color: var(--color-c-azul-claro);
+    color: var(--color-ipn-blanco);
+}
+
+.option-btn.correct {
+    background-color: var(--color-correcto);
+    border-color: var(--color-correcto);
+    color: white;
+}
+
+.option-btn.incorrect {
+    background-color: var(--color-incorrecto);
+    border-color: var(--color-incorrecto);
+    color: white;
+}
+
+.option-btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+/* --- Estilos del Resumen --- */
+#summary-container {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: var(--sombra);
+}
+
+#error-summary-list {
+    list-style-type: none;
+    padding: 0;
+    text-align: left;
+}
+
+#error-summary-list li {
+    padding: 15px;
+    border-bottom: 1px solid #ecf0f1;
+}
+
+#error-summary-list li:last-child {
+    border-bottom: none;
+}
+
+#error-summary-list span {
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: bold;
+    background-color: #f2f2f2;
+    padding: 3px 6px;
+    border-radius: 4px;
+}
+
+.correct-answer {
+    color: var(--color-correcto);
+}
+
+.user-answer {
+    color: var(--color-incorrecto);
+}
+
+/* --- Diseño Responsivo (Celulares) --- */
+@media (max-width: 768px) {
+    .cover-header-logos {
+        flex-direction: column;
+        gap: 15px;
+        margin-bottom: 20px;
+    }
+    .logo-ipn, .logo-esime {
+        max-width: 80px;
+    }
+    #cover-page h1 { font-size: 1.3rem; }
+    #cover-page h2 { font-size: 1.1rem; }
+    #cover-page h3 { font-size: 1rem; }
+    #cover-page h4 { font-size: 0.9rem; }
+    #cover-page h5 { font-size: 1.3rem; }
+
+    #app-container, #summary-container {
+        margin: 20px 10px;
+        padding: 15px;
+    }
+    #hud {
+        flex-direction: row; /* Mantenemos en fila para mejor uso del espacio */
+        justify-content: space-between;
+        gap: 5px;
+    }
+    .hud-main-text {
+        font-size: 1.5rem;
+    }
+    #hud-logo-c {
+        max-width: 45px; /* Reducimos el logo en móviles */
+    }
+    #question-text {
+        font-size: 1.2rem;
+        padding: 15px;
+    }
+    .option-btn {
+        font-size: 1rem;
+        padding: 12px;
+    }
+}
